@@ -283,5 +283,13 @@
     "description": "Application qui vous permet de filmer la ligne d’arrivée d’une course, chronomètre chaque élève et garde une photo de chaque arrivant avec le temps. ( on peut exporter le classement nominatif en PDF imprimable ou enregistrer la vidéo de la course avec le chrono incrusté, et les données des élèves restent sur l’appareil, sans être envoyées en ligne.)",
     "category": "EPS-OUTILS",
     "matiere": "EPS"
+  },
+  {
+    "name": "Règlement Pickelball",
+    "icon": "▶️",
+    "url": "https://eps-barletta.github.io/Reglement-pikellball/index.html#intro",
+    "description": "Une application à projeter en cours pour découvrir les règles du pickleball en simple et en double, apprendre à monter le filet et s’entraîner à arbitrer grâce à des vidéos en français et à des cartes interactives.",
+    "category": "CA4",
+    "matiere": "EPS"
   }
 ]
