@@ -49,6 +49,7 @@ loginBtn.addEventListener("click", () => {
     loginOverlay.style.display = "none";
     adminMain.style.display = "block";
     loadAppsFromGitHub();
+    loadVisitStats();
   } else {
     loginError.style.display = "block";
   }
@@ -189,4 +190,25 @@ async function saveToGitHub() {
   } else {
     alert("Erreur lors de la sauvegarde.");
   }
+}
+
+
+/* ---------------------------------------------------------
+   STATISTIQUES DE VISITES (GoatCounter)
+--------------------------------------------------------- */
+
+function goatCount(site, paths) {
+  return Promise.all(paths.map(p =>
+    fetch(`https://${site}.goatcounter.com/counter/${encodeURIComponent(p)}.json?nocache=${Date.now()}`, { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => d ? parseInt(String(d.count).replace(/\D/g, ""), 10) || 0 : 0)
+      .catch(() => 0)
+  )).then(counts => counts.reduce((a, b) => a + b, 0));
+}
+
+function loadVisitStats() {
+  goatCount("eps-barletta", ["/EPS-BARLETTA-mes-outils/index.html", "/EPS-BARLETTA-mes-outils"])
+    .then(n => { document.getElementById("statsOutils").textContent = n.toLocaleString("fr-FR"); });
+  goatCount("defi-escalade-vauban", ["/"])
+    .then(n => { document.getElementById("statsDefi").textContent = n.toLocaleString("fr-FR"); });
 }
