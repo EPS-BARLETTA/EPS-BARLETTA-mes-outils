@@ -77,6 +77,16 @@
       margin-top: 40px;
       padding-bottom: 10px;
     }
+    /* Compteur de visites discret (coin bas droit) */
+    .visit-counter {
+      position: fixed;
+      right: 12px;
+      bottom: 8px;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      opacity: 0.6;
+      pointer-events: none;
+    }
   </style>
 </head>
 
@@ -137,6 +147,22 @@
     body.classList.add("theme-dark");
     body.classList.remove("theme-light");
   }
+</script>
+
+<!-- Compteur de visites (GoatCounter, sans cookies) -->
+<div class="visit-counter" id="visit-counter" hidden></div>
+<script data-goatcounter="https://eps-barletta.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+  fetch("https://eps-barletta.goatcounter.com/counter/TOTAL.json")
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (!d || !d.count) return;
+      const el = document.getElementById("visit-counter");
+      el.textContent = d.count + " visiteurs";
+      el.hidden = false;
+    })
+    .catch(() => {});
 </script>
 
 </body>
