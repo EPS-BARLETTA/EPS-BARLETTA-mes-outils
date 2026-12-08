@@ -154,7 +154,7 @@
 <script data-goatcounter="https://eps-barletta.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 <script>
-  fetch("https://eps-barletta.goatcounter.com/counter/TOTAL.json")
+  fetch("https://eps-barletta.goatcounter.com/counter/TOTAL.json?nocache=" + Date.now(), { cache: "no-store" })
     .then(r => r.ok ? r.json() : null)
     .then(d => {
       if (!d || !d.count) return;
