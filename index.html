@@ -154,15 +154,21 @@
 <script data-goatcounter="https://eps-barletta.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 <script>
-  fetch("https://eps-barletta.goatcounter.com/counter/TOTAL.json?nocache=" + Date.now(), { cache: "no-store" })
-    .then(r => r.ok ? r.json() : null)
-    .then(d => {
-      if (!d || !d.count) return;
-      const el = document.getElementById("visit-counter");
-      el.textContent = d.count + " visiteurs";
-      el.hidden = false;
-    })
-    .catch(() => {});
+  // Additionne les visites des deux adresses de la page d'accueil.
+  const gcSite = "https://eps-barletta.goatcounter.com/counter/";
+  const gcPaths = ["/EPS-BARLETTA-mes-outils/index.html", "/EPS-BARLETTA-mes-outils"];
+  Promise.all(gcPaths.map(p =>
+    fetch(gcSite + encodeURIComponent(p) + ".json?nocache=" + Date.now(), { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => d ? parseInt(String(d.count).replace(/\D/g, ""), 10) || 0 : 0)
+      .catch(() => 0)
+  )).then(counts => {
+    const total = counts.reduce((a, b) => a + b, 0);
+    if (!total) return;
+    const el = document.getElementById("visit-counter");
+    el.textContent = total.toLocaleString("fr-FR") + " visiteurs";
+    el.hidden = false;
+  });
 </script>
 
 </body>
