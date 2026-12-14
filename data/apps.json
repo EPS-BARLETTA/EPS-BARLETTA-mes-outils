@@ -291,5 +291,13 @@
     "description": "Une application à projeter en cours pour découvrir les règles du pickleball en simple et en double, apprendre à monter le filet et s’entraîner à arbitrer grâce à des vidéos en français et à des cartes interactives.",
     "category": "CA4",
     "matiere": "EPS"
+  },
+  {
+    "name": "AcroStudio",
+    "icon": "🤸🏻‍♀️🤸",
+    "url": "https://eps-barletta.github.io/AcroStudio-EPS/",
+    "description": "Avec ses 61 figures préenregistrées et la possibilité d’en ajouter de nouvelles, **AcroStudio EPS** vous permet de gérer l’intégralité de votre cycle d’acrosport, de la préparation des séances à la création des enchaînements. Suivez la progression de chaque groupe, validez les pyramides réalisées et différenciez les contenus en fonction des besoins et du niveau de vos élèves.",
+    "category": "CA3",
+    "matiere": "EPS"
   }
 ]
